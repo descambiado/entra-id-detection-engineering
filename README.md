@@ -2,7 +2,7 @@
 
 ![GitHub Repo stars](https://img.shields.io/github/stars/descambiado/entra-id-detection-engineering?style=flat&color=blue)
 ![GitHub last commit](https://img.shields.io/github/last-commit/descambiado/entra-id-detection-engineering?style=flat)
-![Azure-Sentinel PRs merged](https://img.shields.io/badge/Azure--Sentinel%20PRs%20merged-22-brightgreen?style=flat)
+![Azure-Sentinel PRs merged](https://img.shields.io/badge/Azure--Sentinel%20PRs%20merged-25-brightgreen?style=flat)
 ![Elastic rules merged](https://img.shields.io/badge/Elastic%20rules%20merged-3-brightgreen?style=flat)
 ![Detections](https://img.shields.io/badge/detections-33-orange?style=flat)
 ![MITRE techniques](https://img.shields.io/badge/MITRE%20techniques-12-red?style=flat)
@@ -111,7 +111,7 @@ Every detection in this repo follows the same process:
 
 ## Contributions
 
-### Azure/Azure-Sentinel (22 PRs merged)
+### Azure/Azure-Sentinel (25 PRs merged)
 
 | PR | Description | Status |
 |----|-------------|--------|
@@ -137,6 +137,9 @@ Every detection in this repo follows the same process:
 | [#15434](https://github.com/Azure/Azure-Sentinel/pull/15434) | Fix stale hyphen in the app-registration credential operation value (7 files) | Merged October 28, 2026 |
 | [#15444](https://github.com/Azure/Azure-Sentinel/pull/15444) | Fix federated identity credential hunting query: app registrations log `Update application` (corrects the partial coverage of #14311, see `evidence/`) | Merged October 28, 2026 |
 | [#15517](https://github.com/Azure/Azure-Sentinel/pull/15517) | Tenant policy changes hunting pack: authentication methods policy, default user permissions, device registration policy (3 queries) | Merged November 2, 2026 |
+| [#15604](https://github.com/Azure/Azure-Sentinel/pull/15604) | SSH password logon on password-disabled accounts hunting pack (3 queries) | Merged November 27, 2026 |
+| [#15624](https://github.com/Azure/Azure-Sentinel/pull/15624) | Analytic rule: Entra ID security defaults disabled | Merged November 27, 2026 |
+| [#15660](https://github.com/Azure/Azure-Sentinel/pull/15660) | Two Entra ID analytic rules: cross-tenant sync and authentication strength | Merged November 27, 2026 |
 
 ### elastic/detection-rules (3 rules and 1 fix merged, 2 in review)
 
@@ -147,13 +150,13 @@ Every detection in this repo follows the same process:
 | [#6680](https://github.com/elastic/detection-rules/pull/6680) | Entra ID admin-registered MFA method for another user | In review (opened Aug 20, 2026) |
 | [#6691](https://github.com/elastic/detection-rules/pull/6691) | Entra ID named location deleted or modified | In review (opened Aug 24, 2026) |
 
-### splunk/security_content
+### splunk/security_content (3 detections merged)
 
 Test data for these analytics was merged separately in [splunk/attack_data#1187](https://github.com/splunk/attack_data/pull/1187) (July 6, 2026).
 
 | PR | Description | Status |
 |----|-------------|--------|
-| [#4091](https://github.com/splunk/security_content/pull/4091) | Azure AD Entra ID identity attack detections: TAP creation, guest-to-member, federated identity credential (3 analytics) | In review |
+| [#4091](https://github.com/splunk/security_content/pull/4091) | Azure AD Entra ID identity attack detections: TAP creation, guest-to-member, federated identity credential (3 analytics) | Merged November 3, 2026 |
 
 ### SigmaHQ/sigma (2 merged, 5 open, 1 closed)
 
