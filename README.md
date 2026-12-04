@@ -2,7 +2,7 @@
 
 ![GitHub Repo stars](https://img.shields.io/github/stars/descambiado/entra-id-detection-engineering?style=flat&color=blue)
 ![GitHub last commit](https://img.shields.io/github/last-commit/descambiado/entra-id-detection-engineering?style=flat)
-![Azure-Sentinel PRs merged](https://img.shields.io/badge/Azure--Sentinel%20PRs%20merged-25-brightgreen?style=flat)
+![Azure-Sentinel PRs merged](https://img.shields.io/badge/Azure--Sentinel%20PRs%20merged-26-brightgreen?style=flat)
 ![Elastic rules merged](https://img.shields.io/badge/Elastic%20rules%20merged-3-brightgreen?style=flat)
 ![Detections](https://img.shields.io/badge/detections-33-orange?style=flat)
 ![MITRE techniques](https://img.shields.io/badge/MITRE%20techniques-12-red?style=flat)
@@ -111,7 +111,7 @@ Every detection in this repo follows the same process:
 
 ## Contributions
 
-### Azure/Azure-Sentinel (25 PRs merged, 1 in review)
+### Azure/Azure-Sentinel (26 PRs merged)
 
 | PR | Description | Status |
 |----|-------------|--------|
@@ -140,7 +140,7 @@ Every detection in this repo follows the same process:
 | [#15604](https://github.com/Azure/Azure-Sentinel/pull/15604) | SSH password logon on password-disabled accounts hunting pack (3 queries) | Merged November 27, 2026 |
 | [#15624](https://github.com/Azure/Azure-Sentinel/pull/15624) | Analytic rule: Entra ID security defaults disabled | Merged November 27, 2026 |
 | [#15660](https://github.com/Azure/Azure-Sentinel/pull/15660) | Two Entra ID analytic rules: cross-tenant sync and authentication strength | Merged November 27, 2026 |
-| [#15845](https://github.com/Azure/Azure-Sentinel/pull/15845) | Analytic rule: Entra ID agent identity blueprint created by user (Microsoft Entra Agent ID), tested against real events from my own tenant | In review (opened December 1, 2026) |
+| [#15845](https://github.com/Azure/Azure-Sentinel/pull/15845) | Analytic rule: Entra ID agent identity blueprint created by user (Microsoft Entra Agent ID), tested against real events from my own tenant | Merged December 4, 2026 |
 
 ### elastic/detection-rules (3 rules and 1 fix merged, 2 in review)
 
