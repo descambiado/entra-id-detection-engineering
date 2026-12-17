@@ -2,7 +2,7 @@
 
 ![GitHub Repo stars](https://img.shields.io/github/stars/descambiado/entra-id-detection-engineering?style=flat&color=blue)
 ![GitHub last commit](https://img.shields.io/github/last-commit/descambiado/entra-id-detection-engineering?style=flat)
-![Azure-Sentinel PRs merged](https://img.shields.io/badge/Azure--Sentinel%20PRs%20merged-29-brightgreen?style=flat)
+![Azure-Sentinel PRs merged](https://img.shields.io/badge/Azure--Sentinel%20PRs%20merged-30-brightgreen?style=flat)
 ![Elastic rules merged](https://img.shields.io/badge/Elastic%20rules%20merged-3-brightgreen?style=flat)
 ![Detections](https://img.shields.io/badge/detections-33-orange?style=flat)
 ![MITRE techniques](https://img.shields.io/badge/MITRE%20techniques-12-red?style=flat)
@@ -111,7 +111,7 @@ Every detection in this repo follows the same process:
 
 ## Contributions
 
-### Azure/Azure-Sentinel (29 PRs merged)
+### Azure/Azure-Sentinel (30 PRs merged)
 
 | PR | Description | Status |
 |----|-------------|--------|
@@ -144,6 +144,7 @@ Every detection in this repo follows the same process:
 | [#15890](https://github.com/Azure/Azure-Sentinel/pull/15890) | Fix misspelled operation name in the non-compliant sign-in bulk download hunting query (`registeration` corrected to `registration`) | Merged December 7, 2026 |
 | [#15910](https://github.com/Azure/Azure-Sentinel/pull/15910) | Fix role assignment matching in six Entra ID hunting queries (operation name without the trailing period, role name read from `Role.DisplayName`, bulk window), tested against real events from my own tenant | Merged December 10, 2026 |
 | [#15971](https://github.com/Azure/Azure-Sentinel/pull/15971) | Entra ID hunting pack for SMS authentication ahead of its retirement (2 queries): SMS sign-ins by user and phone methods registered by an administrator, tested against real events from my own tenant | Merged December 15, 2026 |
+| [#15958](https://github.com/Azure/Azure-Sentinel/pull/15958) | Fix the IP failure burst followed by successful sign-in hunting query (#14208): the final summarize grouped by dynamic columns, so Log Analytics rejected the query before running it. Tested in a Log Analytics workspace | Merged December 17, 2026 |
 
 ### elastic/detection-rules (3 rules and 1 fix merged, 2 in review)
 
