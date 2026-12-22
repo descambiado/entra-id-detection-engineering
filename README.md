@@ -157,7 +157,7 @@ Every detection in this repo follows the same process:
 
 ### splunk/security_content (3 detections merged)
 
-Test data for these analytics was merged separately in [splunk/attack_data#1187](https://github.com/splunk/attack_data/pull/1187) (July 6, 2026).
+Test data for these analytics was merged separately in [splunk/attack_data#1187](https://github.com/splunk/attack_data/pull/1187) (July 6, 2026). Those three events are synthetic, written by hand and not exported from a tenant.
 
 | PR | Description | Status |
 |----|-------------|--------|
