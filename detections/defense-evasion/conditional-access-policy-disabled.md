@@ -46,8 +46,11 @@ let PolicyDisablements =
     | where OperationName =~ "Update conditional access policy"
     | where Result =~ "success"
     | mv-expand ModProp = TargetResources[0].modifiedProperties
-    | where tostring(ModProp.displayName) =~ "State"
-    | where tostring(ModProp.newValue) has "disabled"
+    // Entra ID logs the whole policy, before and after, as JSON text in one property.
+    | where tostring(ModProp.displayName) =~ "ConditionalAccessPolicy"
+    | extend OldState = tostring(parse_json(tostring(ModProp.oldValue)).state)
+    | extend NewState = tostring(parse_json(tostring(ModProp.newValue)).state)
+    | where OldState =~ "enabled" and NewState in~ ("disabled", "enabledForReportingButNotEnforced")
     | extend PolicyName = tostring(TargetResources[0].displayName)
     | extend ActorUpn   = tostring(parse_json(tostring(InitiatedBy.user)).userPrincipalName)
     | extend ActorApp   = tostring(parse_json(tostring(InitiatedBy.app)).displayName)
@@ -56,7 +59,7 @@ let PolicyDisablements =
           tostring(parse_json(tostring(InitiatedBy.user)).ipAddress),
           tostring(parse_json(tostring(InitiatedBy.app)).ipAddress))
     | extend Actor      = iff(isnotempty(ActorUpn), ActorUpn, ActorApp)
-    | extend ChangeType = "Disabled"
+    | extend ChangeType = iff(NewState =~ "disabled", "Disabled", "Report-only")
     | project TimeGenerated, ChangeType, PolicyName, Actor, ActorIp, CorrelationId;
 union PolicyDeletions, PolicyDisablements
 | extend AccountName      = iff(Actor has "@", tostring(split(Actor, "@")[0]), Actor)
@@ -64,7 +67,7 @@ union PolicyDeletions, PolicyDisablements
 | sort by TimeGenerated desc
 ```
 
-**Contributed**: [Azure-Sentinel#14240](https://github.com/Azure/Azure-Sentinel/pull/14240)
+**Contributed**: [Azure-Sentinel#14240](https://github.com/Azure/Azure-Sentinel/pull/14240). The first version of the query on this page looked for a property called `State`. Entra ID logs the state inside the policy JSON, so disabled policies were missed. Same fix in review for the hunting query: [Azure-Sentinel#16160](https://github.com/Azure/Azure-Sentinel/pull/16160).
 
 ## False Positives
 

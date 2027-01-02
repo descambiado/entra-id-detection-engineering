@@ -12,7 +12,7 @@ MITRE documents this exact pattern under T1556.009: threat actors, including Sca
 
 ## Why standard detections miss it
 
-Most Conditional Access monitoring watches for the policy's `State` property flipping between `enabled` and `disabled`. An exclusion added to an otherwise-enabled policy never touches that property, so it passes through that monitoring untouched. This detection intentionally excludes plain state transitions (covered by [Conditional Access policy disabled or deleted](conditional-access-policy-disabled.md)) and instead surfaces condition-level edits, so analysts review the raw old and new values for a growing exclude-users or exclude-groups list.
+Most Conditional Access monitoring watches for the policy's `state` value flipping between `enabled` and `disabled`. An exclusion added to an otherwise-enabled policy never touches that value, so it passes through that monitoring untouched. This detection compares the policy before and after the change and returns a row only when an exclusion list grows. Plain state transitions are covered by [Conditional Access policy disabled or deleted](conditional-access-policy-disabled.md).
 
 ## Detection
 
@@ -20,6 +20,23 @@ Most Conditional Access monitoring watches for the policy's `State` property fli
 
 ```kql
 let timeframe = 14d;
+// Microsoft Graph defines guest types as flags. Audit records can hold the number (63 is all six types),
+// while the API uses comma-separated names. Both forms are turned into a list of names.
+let GuestTypes = (value:dynamic) {
+    let Bits = tolong(value);
+    set_difference(
+        iff(isnull(Bits),
+            split(replace_string(tostring(value), " ", ""), ","),
+            pack_array(
+                iff(binary_and(Bits, 1) != 0, "internalGuest", ""),
+                iff(binary_and(Bits, 2) != 0, "b2bCollaborationGuest", ""),
+                iff(binary_and(Bits, 4) != 0, "b2bCollaborationMember", ""),
+                iff(binary_and(Bits, 8) != 0, "b2bDirectConnectUser", ""),
+                iff(binary_and(Bits, 16) != 0, "otherExternalUser", ""),
+                iff(binary_and(Bits, 32) != 0, "serviceProvider", ""),
+                iff(Bits >= 64, "unknownFutureValue", ""))),
+        dynamic(["", "none"]))
+};
 AuditLogs
 | where TimeGenerated >= ago(timeframe)
 | where Category =~ "Policy"
@@ -27,10 +44,22 @@ AuditLogs
 | where Result =~ "success"
 | mv-expand ModProp = TargetResources[0].modifiedProperties
 | extend PropName = tostring(ModProp.displayName)
+// Entra ID logs the whole policy, before and after, as JSON text in this one property.
+| where PropName =~ "ConditionalAccessPolicy"
 | extend OldValue = tostring(ModProp.oldValue)
 | extend NewValue = tostring(ModProp.newValue)
-| where PropName !~ "State"
-| where PropName has "Condition" or NewValue has "exclude" or OldValue has "exclude"
+| extend Old = parse_json(OldValue).conditions, New = parse_json(NewValue).conditions
+| extend AddedUsers = set_difference(coalesce(New.users.excludeUsers, dynamic([])), coalesce(Old.users.excludeUsers, dynamic([])))
+| extend AddedGroups = set_difference(coalesce(New.users.excludeGroups, dynamic([])), coalesce(Old.users.excludeGroups, dynamic([])))
+| extend AddedRoles = set_difference(coalesce(New.users.excludeRoles, dynamic([])), coalesce(Old.users.excludeRoles, dynamic([])))
+| extend AddedApplications = set_difference(coalesce(New.applications.excludeApplications, dynamic([])), coalesce(Old.applications.excludeApplications, dynamic([])))
+| extend AddedLocations = set_difference(coalesce(New.locations.excludeLocations, dynamic([])), coalesce(Old.locations.excludeLocations, dynamic([])))
+| extend AddedPlatforms = set_difference(coalesce(New.platforms.excludePlatforms, dynamic([])), coalesce(Old.platforms.excludePlatforms, dynamic([])))
+| extend AddedServicePrincipals = set_difference(coalesce(New.clientApplications.excludeServicePrincipals, dynamic([])), coalesce(Old.clientApplications.excludeServicePrincipals, dynamic([])))
+| extend AddedGuestTypes = set_difference(
+      GuestTypes(New.users.excludeGuestsOrExternalUsers.guestOrExternalUserTypes),
+      GuestTypes(Old.users.excludeGuestsOrExternalUsers.guestOrExternalUserTypes))
+| where array_length(array_concat(AddedUsers, AddedGroups, AddedRoles, AddedApplications, AddedLocations, AddedPlatforms, AddedServicePrincipals, AddedGuestTypes)) > 0
 | extend PolicyName = tostring(TargetResources[0].displayName)
 | extend PolicyId   = tostring(TargetResources[0].id)
 | extend ActorUpn = tostring(InitiatedBy.user.userPrincipalName)
@@ -42,7 +71,26 @@ AuditLogs
       tostring(InitiatedBy.app.ipAddress))
 | extend AccountName      = iff(ActorUpn has "@", tostring(split(ActorUpn, "@")[0]), Actor)
 | extend AccountUPNSuffix = iff(ActorUpn has "@", tostring(split(ActorUpn, "@")[1]), "")
-| project TimeGenerated, PolicyName, PolicyId, PropName, OldValue, NewValue, Actor, AccountName, AccountUPNSuffix, ActorIp, CorrelationId
+| project
+    TimeGenerated,
+    PolicyName,
+    PolicyId,
+    AddedUsers,
+    AddedGroups,
+    AddedRoles,
+    AddedApplications,
+    AddedLocations,
+    AddedPlatforms,
+    AddedServicePrincipals,
+    AddedGuestTypes,
+    PropName,
+    OldValue,
+    NewValue,
+    Actor,
+    AccountName,
+    AccountUPNSuffix,
+    ActorIp,
+    CorrelationId
 | sort by TimeGenerated desc
 ```
 
@@ -62,13 +110,15 @@ detection:
     selection:
         Category: Policy
         OperationName: 'Update conditional access policy'
-    filter:
-        ModifiedProperty|contains: 'State'
-    condition: selection and not filter
-level: medium
+    condition: selection
+level: low
 ```
 
-**Contributed**: [Azure-Sentinel#14789](https://github.com/Azure/Azure-Sentinel/pull/14789)
+The SIGMA rule only lists policy updates, because it cannot compare the old and new lists. Use the KQL query to see what was excluded.
+
+**Contributed**: [Azure-Sentinel#14789](https://github.com/Azure/Azure-Sentinel/pull/14789). The first version looked for the word `exclude`, which does not match `excludeUsers`, so it missed the changes it was written for. Fix in review: [Azure-Sentinel#16160](https://github.com/Azure/Azure-Sentinel/pull/16160).
+
+**Tested**: in a local Kusto emulator with public sample events and variations of them, not with a change from a real tenant.
 
 ## False Positives
 
