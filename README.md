@@ -90,7 +90,7 @@ The focus is **Entra ID** because it is the single most targeted component in mo
 | Detection | Platform | Severity | PR |
 |-----------|----------|----------|----|
 | [Named location deleted or modified](detections/defense-evasion/named-location-deleted-or-modified.md) | Sentinel + SIGMA | Medium | [Azure-Sentinel#14240](https://github.com/Azure/Azure-Sentinel/pull/14240), [Elastic#6691](https://github.com/elastic/detection-rules/pull/6691) (in review) |
-| [Conditional Access policy disabled or deleted](detections/defense-evasion/conditional-access-policy-disabled.md) | Sentinel | High | [Azure-Sentinel#14240](https://github.com/Azure/Azure-Sentinel/pull/14240) |
+| [Conditional Access policy disabled or deleted](detections/defense-evasion/conditional-access-policy-disabled.md) | Sentinel | High | [Azure-Sentinel#14239](https://github.com/Azure/Azure-Sentinel/pull/14239) |
 | [PIM role activation outside business hours](detections/defense-evasion/pim-activation-outside-business-hours.md) | Sentinel | Medium | [Azure-Sentinel#14240](https://github.com/Azure/Azure-Sentinel/pull/14240) |
 | [Federated domain added to tenant (Golden SAML)](detections/defense-evasion/federated-domain-added.md) | Sentinel | High | [Azure-Sentinel#14240](https://github.com/Azure/Azure-Sentinel/pull/14240) |
 | [Conditional Access policy exclusion added](detections/defense-evasion/conditional-access-policy-exclusion-added.md) | Sentinel | Medium | [Azure-Sentinel#14789](https://github.com/Azure/Azure-Sentinel/pull/14789) |

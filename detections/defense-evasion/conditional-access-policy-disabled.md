@@ -67,7 +67,7 @@ union PolicyDeletions, PolicyDisablements
 | sort by TimeGenerated desc
 ```
 
-**Contributed**: [Azure-Sentinel#14240](https://github.com/Azure/Azure-Sentinel/pull/14240). The first version of the query on this page looked for a property called `State`. Entra ID logs the state inside the policy JSON, so disabled policies were missed. Same fix in review for the hunting query: [Azure-Sentinel#16160](https://github.com/Azure/Azure-Sentinel/pull/16160).
+**Contributed**: [Azure-Sentinel#14239](https://github.com/Azure/Azure-Sentinel/pull/14239). The first version of the query on this page looked for a property called `State`. Entra ID logs the state inside the policy JSON, so disabled policies were missed. Same fix in review for the hunting query: [Azure-Sentinel#16160](https://github.com/Azure/Azure-Sentinel/pull/16160).
 
 ## False Positives
 
